@@ -182,6 +182,66 @@ dependencies:
     final code = await buildApp().run(const ['config', 'path']);
     expect(code, ExitCodes.success);
   });
+
+  test('release init writes signing scaffold', () async {
+    await Directory(
+      p.join(tempRoot.path, 'android', 'app'),
+    ).create(recursive: true);
+    await File(
+      p.join(tempRoot.path, 'android', 'app', 'build.gradle.kts'),
+    ).writeAsString('''
+plugins { id("com.android.application") }
+android {
+  defaultConfig { applicationId = "com.example.app" }
+  buildTypes { release { isMinifyEnabled = false } }
+}
+''');
+
+    final code = await buildApp().run(const [
+      'release',
+      'init',
+      '--signing-only',
+    ]);
+    expect(code, ExitCodes.success);
+    expect(
+      File(
+        p.join(tempRoot.path, 'android', 'key.properties.example'),
+      ).existsSync(),
+      isTrue,
+    );
+  });
+
+  test('release build fails closed without key.properties', () async {
+    await Directory(p.join(tempRoot.path, 'android')).create(recursive: true);
+    final code = await buildApp().run(const ['release', 'build']);
+    expect(code, ExitCodes.usage);
+  });
+
+  test(
+    'release build invokes flutter appbundle when key.properties exists',
+    () async {
+      await Directory(p.join(tempRoot.path, 'android')).create(recursive: true);
+      await File(
+        p.join(tempRoot.path, 'android', 'key.properties'),
+      ).writeAsString(
+        'storePassword=x\nkeyPassword=x\nkeyAlias=upload\nstoreFile=a.jks\n',
+      );
+      final tools = FakeToolRunner();
+      final code = await buildApp(
+        toolRunner: tools,
+      ).run(const ['release', 'build']);
+      expect(code, ExitCodes.success);
+      expect(
+        tools.calls.any(
+          (c) =>
+              c.contains('appbundle') &&
+              c.contains('--flavor') &&
+              c.contains('prod'),
+        ),
+        isTrue,
+      );
+    },
+  );
 }
 
 final class _BufferSink implements IOSink {

@@ -51,6 +51,7 @@ final class ListCommand extends DevKitCommand {
       'list       List commands or generators',
       'add        Add a Chico package',
       'setup      Configure Chico integrations',
+      'release    Init signing/CI stubs and build signed AAB',
     ]) {
       logger.info('  $item');
     }

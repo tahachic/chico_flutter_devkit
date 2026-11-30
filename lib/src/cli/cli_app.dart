@@ -22,6 +22,7 @@ import 'commands/doctor_command.dart';
 import 'commands/format_command.dart';
 import 'commands/generate_command.dart';
 import 'commands/list_command.dart';
+import 'commands/release_command.dart';
 import 'commands/setup_command.dart';
 import 'commands/test_command.dart';
 import 'commands/upgrade_command.dart';
@@ -164,6 +165,14 @@ final class CliApp {
           configService: _configService,
           projectRootProvider: () => projectRoot,
           registry: _generatorRegistry,
+        ),
+      )
+      ..addCommand(
+        ReleaseCommand(
+          logger: _logger,
+          configService: _configService,
+          projectRootProvider: () => projectRoot,
+          toolRunner: _toolRunner,
         ),
       );
 

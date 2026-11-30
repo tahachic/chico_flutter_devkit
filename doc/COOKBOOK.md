@@ -54,6 +54,22 @@ Feature Home links use `Navigator.pushNamed('/features/<name>')`.
 
 ---
 
+## Release pack (signed AAB stubs)
+
+```bash
+cd my_app
+devkit release init
+cp android/key.properties.example android/key.properties
+# create keystore + edit key.properties (see android/DEVKIT_SIGNING.md)
+devkit release doctor
+devkit release build
+```
+
+Writes signing gradle wiring, `.github/workflows/devkit_app_ci.yml` (AAB on
+`v*` tags), Fastlane stubs, and `STORE_CHECKLIST.md`. Store upload stays manual.
+
+---
+
 ## Android smoke (debug APK)
 
 ```bash

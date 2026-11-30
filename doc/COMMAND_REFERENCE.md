@@ -126,6 +126,26 @@ matches the manifest — use `generate … --sync` (region-safe) or `--force`.
 
 ---
 
+## `release`
+
+Consumer-app release pack (signing / AAB / CI stubs — no store upload).
+
+```bash
+devkit release init
+devkit release init --signing-only
+devkit release doctor
+devkit release build
+devkit release build --flavor prod --env prod
+```
+
+| Subcommand | Meaning |
+|------------|---------|
+| `init` | Android `key.properties.example` + gradle signing, consumer GitHub Actions, Fastlane/store stubs |
+| `doctor` | Advisory checks for signing props / CI stubs |
+| `build` | `flutter build appbundle --release` (fail-closed without `android/key.properties`) |
+
+---
+
 ## `analyze` / `format` / `test` / `clean`
 
 ```bash

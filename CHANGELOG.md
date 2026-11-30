@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 1.6.0-dev.2
+
+### Added
+
+- `devkit release init|build|doctor` — signing scaffold, fail-closed signed AAB build
+
 ## 1.6.0-dev.1
 
 ### Added
