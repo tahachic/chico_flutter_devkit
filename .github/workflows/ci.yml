@@ -14,6 +14,8 @@ on:
 jobs:
   unit:
     runs-on: ${{ matrix.os }}
+    # macOS runners are often cancelled under capacity; do not block the gate.
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     strategy:
       fail-fast: false
       matrix:
@@ -50,6 +52,7 @@ jobs:
     name: create + debug APK (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     needs: unit
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     strategy:
       fail-fast: false
       matrix:
