@@ -362,7 +362,22 @@ flutter run --dart-define=ENV=dev
 - [ ] Android `productFlavors` dev/staging/prod present (or `devkit_flavors.gradle` snippet)
 - [ ] iOS `ios/Flutter/Devkit-*.xcconfig` + `DEVKIT_FLAVORS.md` present when ios folder exists
 
-### 2.5 Desktop platforms smoke (optional — not a CI gate)
+### 2.5 Release pack smoke
+
+```bash
+cd <created_app>
+devkit release init
+devkit release doctor
+# Configure android/key.properties + keystore before a real AAB:
+# devkit release build
+```
+
+- [ ] `android/key.properties.example` + `android/DEVKIT_SIGNING.md` present
+- [ ] `.github/workflows/devkit_app_ci.yml` present (analyze + appbundle `--flavor prod`)
+- [ ] `android/fastlane/Fastfile` + `STORE_CHECKLIST.md` present
+- [ ] `devkit release build` fails closed without `key.properties`
+
+### 2.6 Desktop platforms smoke (optional — not a CI gate)
 
 ```bash
 cd ~/devkit_manual_qa

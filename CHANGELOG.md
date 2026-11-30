@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## 1.6.0-dev.4
+
+### Added
+
+- Fastlane stubs (`android/fastlane` build lane; beta/release checklists) +
+  `STORE_CHECKLIST.md` + `store/screenshots/`; iOS Fastlane notes only
+
 ## 1.6.0-dev.3
 
 ### Added
