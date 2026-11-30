@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## 1.6.0-dev.3
+
+### Added
+
+- Consumer GitHub Actions template (`.github/workflows/devkit_app_ci.yml`):
+  analyze/test + signed prod AAB on `v*` tags via `KEYSTORE_BASE64` /
+  `KEY_PROPERTIES` secrets (artifact only — no Play upload)
+
 ## 1.6.0-dev.2
 
 ### Added

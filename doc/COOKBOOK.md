@@ -68,6 +68,9 @@ devkit release build
 Writes signing gradle wiring, `.github/workflows/devkit_app_ci.yml` (AAB on
 `v*` tags), Fastlane stubs, and `STORE_CHECKLIST.md`. Store upload stays manual.
 
+CI secrets for tag builds: `KEYSTORE_BASE64` (base64 of the `.jks`) and
+`KEY_PROPERTIES` (full contents of `android/key.properties`).
+
 ---
 
 ## Android smoke (debug APK)
