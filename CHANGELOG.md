@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## 1.6.0-dev.1
+
+### Added
+
+- Android signing scaffold (`ReleaseScaffold.applySigning`): `key.properties.example`,
+  gradle `signingConfigs.release`, gitignore secrets, `android/DEVKIT_SIGNING.md`
+
 ## 1.5.0
 
 Wired logic, preview UI only — swap presentation later without rewriting the
