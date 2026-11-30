@@ -11,6 +11,7 @@ import '../generators/shared/ui_imports.dart';
 import '../integrations/chico/chico_packages.dart';
 import '../project/flutter_cli.dart';
 import '../project/generate_manifest.dart';
+import '../project/release_scaffold.dart';
 import '../pubspec/pubspec_editor.dart';
 import '../quality/tool_runner.dart';
 import 'models.dart';
@@ -41,6 +42,7 @@ final class DoctorService {
       await _checkArchitecture(root),
       await _checkTests(root),
       await _checkChico(root),
+      await _checkRelease(root),
     ];
 
     return DoctorReport(
@@ -477,7 +479,57 @@ final class DoctorService {
     );
   }
 
+  Future<DoctorCategoryResult> _checkRelease(String root) async {
+    final android = Directory(p.join(root, 'android'));
+    if (!android.existsSync()) {
+      return const DoctorCategoryResult(
+        id: 'release',
+        label: 'Release',
+        status: DoctorStatus.skip,
+      );
+    }
+
+    final issues = <DoctorIssue>[];
+    final example = File(p.join(root, 'android', 'key.properties.example'));
+    final guide = File(p.join(root, 'android', 'DEVKIT_SIGNING.md'));
+    final keyProps = File(p.join(root, 'android', 'key.properties'));
+
+    if (!example.existsSync() && !guide.existsSync()) {
+      issues.add(
+        const DoctorIssue(
+          severity: DoctorSeverity.low,
+          code: 'release.signing_scaffold_missing',
+          message:
+              'Android signing scaffold not found. Run `devkit release init`.',
+          fixId: 'release_init',
+        ),
+      );
+    } else if (!keyProps.existsSync()) {
+      issues.add(
+        const DoctorIssue(
+          severity: DoctorSeverity.low,
+          code: 'release.key_properties_missing',
+          message:
+              'android/key.properties not configured (needed for signed AAB).',
+          details: 'See android/DEVKIT_SIGNING.md',
+        ),
+      );
+    }
+
+    final status = issues.isEmpty ? DoctorStatus.pass : DoctorStatus.warning;
+    return DoctorCategoryResult(
+      id: 'release',
+      label: 'Release',
+      status: status,
+      issues: issues,
+    );
+  }
+
   Future<void> _applyFix(String root, String fixId) async {
+    if (fixId == 'release_init') {
+      await ReleaseScaffold.apply(root);
+      return;
+    }
     if (fixId == 'init_config') {
       await configService.initProjectConfig(
         projectRoot: root,

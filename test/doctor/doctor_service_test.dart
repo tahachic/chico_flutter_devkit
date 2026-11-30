@@ -158,6 +158,28 @@ dependencies:
     );
   });
 
+  test('release category warns when android lacks signing scaffold', () async {
+    await writePubspec();
+    await Directory(
+      p.join(tempRoot.path, 'android', 'app'),
+    ).create(recursive: true);
+
+    final report = await doctor.inspect(tempRoot.path);
+    expect(
+      report.issues.any((i) => i.code == 'release.signing_scaffold_missing'),
+      isTrue,
+    );
+
+    final fixed = await doctor.fix(tempRoot.path, dryRun: false);
+    expect(fixed.applied.any((item) => item.contains('release_init')), isTrue);
+    expect(
+      File(
+        p.join(tempRoot.path, 'android', 'key.properties.example'),
+      ).existsSync(),
+      isTrue,
+    );
+  });
+
   test('inspect warns on generate manifest drift', () async {
     await writePubspec();
     await Directory(p.join(tempRoot.path, 'lib')).create();

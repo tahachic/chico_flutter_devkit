@@ -2,33 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
-## 1.6.0-dev.4
+## 1.6.0
+
+Consumer release pack — wire signing/CI/Fastlane stubs; store upload stays
+manual (no Play/App Store credentials in DevKit).
 
 ### Added
 
-- Fastlane stubs (`android/fastlane` build lane; beta/release checklists) +
-  `STORE_CHECKLIST.md` + `store/screenshots/`; iOS Fastlane notes only
-
-## 1.6.0-dev.3
-
-### Added
-
-- Consumer GitHub Actions template (`.github/workflows/devkit_app_ci.yml`):
-  analyze/test + signed prod AAB on `v*` tags via `KEYSTORE_BASE64` /
-  `KEY_PROPERTIES` secrets (artifact only — no Play upload)
-
-## 1.6.0-dev.2
-
-### Added
-
-- `devkit release init|build|doctor` — signing scaffold, fail-closed signed AAB build
-
-## 1.6.0-dev.1
-
-### Added
-
-- Android signing scaffold (`ReleaseScaffold.applySigning`): `key.properties.example`,
-  gradle `signingConfigs.release`, gitignore secrets, `android/DEVKIT_SIGNING.md`
+- `devkit release init|build|doctor`
+- Android signing scaffold (`key.properties.example`, gradle
+  `signingConfigs.release`, gitignore, `android/DEVKIT_SIGNING.md`)
+- Consumer GitHub Actions (`.github/workflows/devkit_app_ci.yml`): analyze/test +
+  signed prod AAB on `v*` tags (`KEYSTORE_BASE64` / `KEY_PROPERTIES`)
+- Fastlane stubs + `STORE_CHECKLIST.md` + `store/screenshots/`
+- Doctor **Release** category (advisory; `--fix` can run `release_init`)
 
 ## 1.5.0
 
