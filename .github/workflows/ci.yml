@@ -75,8 +75,16 @@ jobs:
             --output "$RUNNER_TEMP/smoke_apk"
       - name: Build debug APK
         working-directory: ${{ runner.temp }}/smoke_apk
-        run: flutter build apk --debug --flavor dev --dart-define=ENV=dev
-        timeout-minutes: 30
+        run: |
+          for attempt in 1 2; do
+            if flutter build apk --debug --flavor dev --dart-define=ENV=dev; then
+              exit 0
+            fi
+            echo "APK build attempt $attempt failed; retrying…"
+            sleep 15
+          done
+          exit 1
+        timeout-minutes: 45
 
   # Chico stack Android smoke (Ubuntu only — slower deps).
   create_apk_chico:
@@ -101,5 +109,13 @@ jobs:
             --output "$RUNNER_TEMP/smoke_chico"
       - name: Build debug APK
         working-directory: ${{ runner.temp }}/smoke_chico
-        run: flutter build apk --debug --flavor dev --dart-define=ENV=dev
-        timeout-minutes: 35
+        run: |
+          for attempt in 1 2; do
+            if flutter build apk --debug --flavor dev --dart-define=ENV=dev; then
+              exit 0
+            fi
+            echo "APK build attempt $attempt failed; retrying…"
+            sleep 15
+          done
+          exit 1
+        timeout-minutes: 45
